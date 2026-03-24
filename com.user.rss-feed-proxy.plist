@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <key>Label</key>
+    <string>com.user.rss-feed-proxy</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Path to python3 — confirm with: which python3 -->
+        <string>/usr/bin/python3</string>
+        <!-- Full path to the script — edit to match where you saved it -->
+        <string>/Users/YOUR_MAC_USERNAME/scripts/rss_proxy.py</string>
+        <!-- Optional: explicit path to config file -->
+        <!-- <string>/Users/YOUR_MAC_USERNAME/scripts/rss_proxy.toml</string> -->
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/rss-feed-proxy.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/rss-feed-proxy-error.log</string>
+
+</dict>
+</plist>

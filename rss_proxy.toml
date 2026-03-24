@@ -1,0 +1,52 @@
+# Authenticated RSS Feed Proxy — Configuration
+# ═════════════════════════════════════════════
+
+# ── Server ──────────────────────────────────────────────────────────────────
+[server]
+port              = 8085
+refresh_interval  = 300     # seconds between background re-fetches (300 = 5 min)
+sort_newest_first = true    # sort feed items by pubDate descending
+
+# ── Sites ────────────────────────────────────────────────────────────────────
+# Each [[sites]] block defines one website to authenticate against.
+# Feeds are matched to sites by comparing the feed URL hostname against
+# the site_root hostname — no explicit association needed in [[feeds]].
+# Feeds with no matching site are fetched unauthenticated.
+#
+# site_root  — the base URL of the site (used for feed-to-site matching)
+# login_url  — the URL that credentials are POSTed to
+# login_type — reserved for future use; currently only "wordpress" is supported
+# user_agent — optional; overrides the default "rss-proxy/1.0" for this site
+#
+# Credentials are stored as plaintext. Protect this file with:
+#   chmod 600 rss_proxy.toml
+
+[[sites]]
+name       = "your-favorite-site"
+site_root  = "https://yourfavoritesite.com/"
+login_url  = "https://yourfavoritesite.com/backend/"
+login_type = "wordpress"
+username   = "YOUR_USERNAME_HERE"
+password   = "YOUR_PASSWORD_HERE"
+
+# Add more sites by copying the block above.
+
+# ── Feeds ────────────────────────────────────────────────────────────────────
+# Each [[feeds]] block defines one RSS feed to proxy.
+# The feed 'name' becomes the local URL path:
+#   http://<mac-ip>:8085/feed/<name>
+#
+# No need to specify which site a feed belongs to — the proxy matches
+# by hostname automatically.
+
+[[feeds]]
+name = "topic-one"
+url  = "https://yourfavoritesite.com/forums/topic/topic-one/feed/"
+
+[[feeds]]
+name = "hot-topic"
+url  = "https://yourfavoritesite.com/forums/topic/hot-topic/feed/"
+
+# Add more feeds by copying a [[feeds]] block above.
+# If the feed's hostname matches a configured site, it will be authenticated.
+# Otherwise it will be fetched without credentials.

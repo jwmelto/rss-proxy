@@ -1,0 +1,16 @@
+[build-system]
+requires      = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name        = "rss-proxy"
+version     = "1.0.0"
+description = "Authenticated RSS feed proxy for password-protected WordPress/bbPress sites"
+requires-python = ">=3.9"
+
+dependencies = [
+    "tomli>=2.0; python_version < '3.11'",  # stdlib tomllib backport
+]
+
+[project.scripts]
+rss-proxy = "rss_proxy:main"
